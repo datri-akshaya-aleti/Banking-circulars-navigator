@@ -59,7 +59,12 @@ if page == "Home":
         st.write("•", title)
 
 elif page == "Data (EDA)":
-    st.title("About the data")
+    report = Path(__file__).parent / "eda.html"
+    if report.exists():
+        import streamlit.components.v1 as components
+        components.html(report.read_text(encoding="utf-8"), height=700, scrolling=True)
+        st.divider()
+    st.title("The Master Directions used here")
     from common import DATA_DIR
     files = sorted(DATA_DIR.rglob("*.pdf"))
     if not files:
