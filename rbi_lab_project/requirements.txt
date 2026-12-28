@@ -1,0 +1,8 @@
+pypdf
+sentence-transformers
+transformers
+numpy
+pandas
+requests
+streamlit>=1.40
+neo4j
